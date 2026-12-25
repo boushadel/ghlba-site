@@ -581,6 +581,12 @@ Hi! Thanks for reaching out to [BUSINESS NAME]. What is the main thing we can he
           <label for="audit-name" class="block text-xs font-semibold text-slate-700 mb-1">Your Name</label>
           <input id="audit-name" name="name" type="text" required placeholder="Alex Morgan" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
         </div>
+        <!-- FIX RATIONALE: Added honeypot and timestamp fields for zero-cost spam filtering on /api/audit. -->
+        <div class="hidden" aria-hidden="true">
+          <label for="audit-website">Website</label>
+          <input id="audit-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <input id="audit-form-ts" name="form_ts" type="hidden" value="" />
         <div>
           <label for="audit-email" class="block text-xs font-semibold text-slate-700 mb-1">Work Email</label>
           <input id="audit-email" name="email" type="email" required placeholder="alex@agency.com" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
@@ -713,6 +719,24 @@ Hi! Thanks for reaching out to [BUSINESS NAME]. What is the main thing we can he
       }
     }
 
+    // FIX RATIONALE: Persist UTM source/campaign in sessionStorage and beacon every key event (page_view, CTA clicks, copy, audit_submit) to /api/event so Cloudflare Logs capture real Phase 2 attribution.
+    function getAttribution() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const utmSource = params.get('utm_source');
+        const utmCampaign = params.get('utm_campaign');
+        if (utmSource) sessionStorage.setItem('ghlba_src', utmSource);
+        if (utmCampaign) sessionStorage.setItem('ghlba_cmp', utmCampaign);
+        return {
+          source: sessionStorage.getItem('ghlba_src') || (document.referrer ? new URL(document.referrer).hostname : 'direct'),
+          campaign: sessionStorage.getItem('ghlba_cmp') || '',
+          ref: document.referrer || ''
+        };
+      } catch (e) {
+        return { source: 'direct', campaign: '', ref: '' };
+      }
+    }
+
     function trackEvent(key) {
       const stats = getStats();
       stats[key] = (stats[key] || 0) + 1;
@@ -722,6 +746,21 @@ Hi! Thanks for reaching out to [BUSINESS NAME]. What is the main thing we can he
       if (window.dataLayer && Array.isArray(window.dataLayer)) {
         window.dataLayer.push({ event: 'ghlba_' + key, timestamp: Date.now() });
       }
+      try {
+        const attr = getAttribution();
+        const payload = JSON.stringify({
+          event: key,
+          plan: state.plan || '',
+          source: attr.source,
+          campaign: attr.campaign,
+          ref: attr.ref
+        });
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon('/api/event', new Blob([payload], { type: 'application/json' }));
+        } else {
+          fetch('/api/event', { method: 'POST', body: payload, headers: { 'Content-Type': 'application/json' }, keepalive: true }).catch(function() {});
+        }
+      } catch (e) {}
       renderStats();
     }
 
@@ -1046,6 +1085,9 @@ Hi! Thanks for reaching out to [BUSINESS NAME]. What is the main thing we can he
 
       document.getElementById('secondary-cta').addEventListener('click', function() {
         trackEvent('secondary');
+        // FIX RATIONALE: Record modal open time so worker.js can reject instant bot submissions (<3s).
+        const formTsInput = document.getElementById('audit-form-ts');
+        if (formTsInput) formTsInput.value = String(Date.now());
         auditStatus.classList.add('hidden');
         auditModal.classList.remove('hidden');
       });
@@ -1074,6 +1116,7 @@ Hi! Thanks for reaching out to [BUSINESS NAME]. What is the main thing we can he
           });
 
           if (res.ok) {
+            trackEvent('audit_submit');
             auditStatus.className = 'text-xs font-medium rounded-lg px-3 py-2 bg-emerald-50 text-emerald-700 border border-emerald-200';
             auditStatus.textContent = 'Request sent! Boush will reply to your email shortly.';
             auditStatus.classList.remove('hidden');
@@ -1137,6 +1180,8 @@ Hi! Thanks for reaching out to [BUSINESS NAME]. What is the main thing we can he
       updateStarterAIState();
       recalculate();
       renderStats();
+      // FIX RATIONALE: Fire a single page_view attribution event on load to measure Phase 2 traffic sources against CTA clicks.
+      trackEvent('page_view');
     });
   </script>
 </body>

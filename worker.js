@@ -121,6 +121,32 @@ export default {
       }
     }
 
+    // FIX RATIONALE: Added zero-cost server-side event tracking endpoint (/api/event) so Phase 2 distribution experiments (UTM source + CTA clicks) are measurable in Cloudflare Worker Logs without exposing a client-side debug drawer or adding third-party trackers.
+    if (url.pathname === "/api/event" && request.method === "POST") {
+      const origin = request.headers.get("Origin") || "";
+      if (origin && !ALLOWED_ORIGINS.includes(origin)) {
+        return new Response(null, { status: 403 });
+      }
+      try {
+        const data = await request.json();
+        console.log(
+          JSON.stringify({
+            type: "ghlba_event",
+            event: String(data.event || "unknown").slice(0, 40),
+            plan: String(data.plan || "").slice(0, 20),
+            source: String(data.source || "direct").slice(0, 60),
+            campaign: String(data.campaign || "").slice(0, 60),
+            ref: String(data.ref || "").slice(0, 120),
+            country: request.headers.get("CF-IPCountry") || "XX",
+            ts: new Date().toISOString(),
+          })
+        );
+      } catch (e) {
+        console.warn("Invalid /api/event payload");
+      }
+      return new Response(null, { status: 204 });
+    }
+
     return env.ASSETS.fetch(request);
   },
 };
