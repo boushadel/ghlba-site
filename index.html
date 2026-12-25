@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GoHighLevel Real Monthly Cost &amp; Stack-Replacement Calculator (2026/2027) | GHLBA</title>
+  <meta name="description" content="Calculate your real monthly GoHighLevel bill including LC Phone, SMS segments, LC Email, A2P 10DLC fees, AI Employee add-ons, stack savings, and agency resale margins." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+    input[type='range'] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 9999px;
+      outline: none;
+    }
+    input[type='range']::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #0d9488;
+      cursor: pointer;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+      transition: transform 0.15s ease;
+    }
+    input[type='range']::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    input[type='range']::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #0d9488;
+      cursor: pointer;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+    }
+    .plan-card {
+      transition: all 0.2s ease;
+    }
+    .plan-card.active {
+      border-color: #0d9488;
+      background-color: #f0fdfa;
+      box-shadow: 0 0 0 1px #0d9488, 0 8px 20px -10px rgba(13, 148, 136, 0.35);
+    }
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.28s ease;
+    }
+    .faq-item.open .faq-content {
+      max-height: 320px;
+    }
+    .faq-item.open .faq-chevron {
+      transform: rotate(180deg);
+    }
+    .faq-chevron {
+      transition: transform 0.25s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Dynamic Promo / Announcement Banner -->
+  <div id="promo-banner" class="bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-700 text-white text-xs sm:text-sm py-2.5 px-4 shadow-sm border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 text-center">
+      <span id="promo-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-slate-950/30 border border-white/20 text-emerald-100 text-[11px] font-bold uppercase tracking-wider whitespace-nowrap">
+        Limited Time
+      </span>
+      <p id="promo-text" class="font-medium text-white/95 leading-snug">
+        Holiday Promo 2026 is LIVE for new GoHighLevel accounts — pair it with our free Launch Kit below.
+      </p>
+      <a id="promo-cta" href="https://gohighlevel.com/holiday-promo-2026?fp_ref=ghlba" target="_blank" rel="noopener noreferrer sponsored" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-slate-950 hover:bg-slate-900 text-emerald-300 text-xs font-bold transition-colors whitespace-nowrap shadow-sm">
+        Claim Offer →
+      </a>
+    </div>
+  </div>
+
+  <!-- Hero Header -->
+  <header class="bg-gradient-to-br from-slate-950 via-slate-900 to-teal-950 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <div class="flex items-center justify-between mb-6">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center font-extrabold text-slate-950 text-sm shadow-lg">
+            GB
+          </div>
+          <div>
+            <span class="font-bold text-lg tracking-tight">GHLBA</span>
+            <span class="text-xs text-slate-400 block leading-none">Independent Automation Hub</span>
+          </div>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          Updated Dec 2026
+        </span>
+      </div>
+
+      <div class="max-w-3xl">
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+          GoHighLevel Real Monthly Cost &amp; <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300">Stack-Replacement Calculator</span>
+        </h1>
+        <p class="mt-4 text-slate-300 text-base sm:text-lg leading-relaxed">
+          Know your <strong class="text-white">true</strong> monthly bill before you start your trial. Includes Starter, Unlimited &amp; Founder ($497) plans, LC Phone &amp; Email usage, US A2P 10DLC compliance fees, AI Employee add-ons, tools you would cancel, and optional agency resale margin.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+      <!-- Left Column: Interactive Calculator Inputs -->
+      <div class="lg:col-span-8 space-y-6">
+
+        <!-- 1. Plan Selector -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <h2 class="text-lg font-bold text-slate-900">1. Choose Your Base Plan</h2>
+            <span class="text-xs text-slate-500">Late-2026 verified monthly rates</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="plan-grid">
+            <!-- Starter -->
+            <button type="button" data-plan="starter" data-price="97" class="plan-card text-left rounded-xl border-2 border-slate-200 p-4 cursor-pointer">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-bold text-slate-900">Starter</span>
+                <span class="w-4 h-4 rounded-full border-2 border-slate-300 plan-dot flex items-center justify-center"></span>
+              </div>
+              <div class="text-2xl font-extrabold text-slate-900">$97<span class="text-xs font-medium text-slate-500">/mo</span></div>
+              <p class="text-xs text-slate-600 mt-1.5">Up to 3 sub-accounts. Best for single businesses or testing.</p>
+            </button>
+
+            <!-- Unlimited -->
+            <button type="button" data-plan="unlimited" data-price="297" class="plan-card active text-left rounded-xl border-2 border-slate-200 p-4 cursor-pointer relative">
+              <span class="absolute -top-2.5 right-3 px-2 py-0.5 rounded-full bg-teal-600 text-white text-[10px] font-bold uppercase tracking-wide">Most Popular</span>
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-bold text-slate-900">Unlimited</span>
+                <span class="w-4 h-4 rounded-full border-2 border-teal-600 plan-dot flex items-center justify-center">
+                  <span class="w-2 h-2 rounded-full bg-teal-600"></span>
+                </span>
+              </div>
+              <div class="text-2xl font-extrabold text-slate-900">$297<span class="text-xs font-medium text-slate-500">/mo</span></div>
+              <p class="text-xs text-slate-600 mt-1.5">Unlimited sub-accounts, API access &amp; white-label desktop app.</p>
+            </button>
+
+            <!-- Founder -->
+            <button type="button" data-plan="founder" data-price="497" class="plan-card text-left rounded-xl border-2 border-slate-200 p-4 cursor-pointer">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-bold text-slate-900">Founder</span>
+                <span class="w-4 h-4 rounded-full border-2 border-slate-300 plan-dot flex items-center justify-center"></span>
+              </div>
+              <div class="text-2xl font-extrabold text-slate-900">$497<span class="text-xs font-medium text-slate-500">/mo</span></div>
+              <p class="text-xs text-slate-600 mt-1.5">Formerly Agency Pro (renamed Oct 2026). Adds SaaS Mode &amp; rebilling.</p>
+            </button>
+          </div>
+        </section>
+
+        <!-- 2. Usage & Real Monthly Cost Inputs -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">2. Estimate LC Phone, SMS &amp; Email Usage</h2>
+              <p class="text-xs text-slate-500 mt-0.5">US planning defaults include ~$0.005/segment carrier fee on SMS.</p>
+            </div>
+            <div class="text-xs font-semibold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-lg border border-teal-100">
+              Usage subtotal: <span id="usage-subtotal-badge">$0.00</span>/mo
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-5">
+            <!-- Local Phone Numbers -->
+            <div>
+              <div class="flex items-center justify-between text-sm mb-1.5">
+                <label for="num-phones" class="font-medium text-slate-700">Local Phone Numbers <span class="text-slate-400 text-xs">($1.15/ea)</span></label>
+                <input id="num-phones" type="number" min="0" max="50" value="1" class="w-20 text-right border border-slate-300 rounded-lg px-2 py-1 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-teal-500" />
+              </div>
+              <input id="range-phones" type="range" min="0" max="20" value="1" class="w-full" />
+              <div class="text-right text-[11px] text-slate-500 mt-1" id="cost-phones">$1.15/mo</div>
+            </div>
+
+            <!-- Outbound SMS -->
+            <div>
+              <div class="flex items-center justify-between text-sm mb-1.5">
+                <label for="num-sms-out" class="font-medium text-slate-700">Outbound SMS Segments <span class="text-slate-400 text-xs">($0.01247)</span></label>
+                <input id="num-sms-out" type="number" min="0" max="200000" step="100" value="1000" class="w-24 text-right border border-slate-300 rounded-lg px-2 py-1 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-teal-500" />
+              </div>
+              <input id="range-sms-out" type="range" min="0" max="25000" step="100" value="1000" class="w-full" />
+              <div class="text-right text-[11px] text-slate-500 mt-1" id="cost-sms-out">$12.47/mo</div>
+            </div>
+
+            <!-- Inbound SMS -->
+            <div>
+              <div class="flex items-center justify-between text-sm mb-1.5">
+                <label for="num-sms-in" class="font-medium text-slate-700">Inbound SMS Segments <span class="text-slate-400 text-xs">($0.01247)</span></label>
+                <input id="num-sms-in" type="number" min="0" max="200000" step="100" value="500" class="w-24 text-right border border-slate-300 rounded-lg px-2 py-1 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-teal-500" />
+              </div>
+              <input id="range-sms-in" type="range" min="0" max="15000" step="100" value="500" class="w-full" />
+              <div class="text-right text-[11px] text-slate-500 mt-1" id="cost-sms-in">$6.24/mo</div>
+            </div>
+
+            <!-- LC Email -->
+            <div>
+              <div class="flex items-center justify-between text-sm mb-1.5">
+                <label for="num-email" class="font-medium text-slate-700">LC Email Volume <span class="text-slate-400 text-xs">($0.675/1k)</span></label>
+                <input id="num-email" type="number" min="0" max="1000000" step="1000" value="5000" class="w-24 text-right border border-slate-300 rounded-lg px-2 py-1 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-teal-500" />
+              </div>
+              <input id="range-email" type="range" min="0" max="100000" step="1000" value="5000" class="w-full" />
+              <div class="text-right text-[11px] text-slate-500 mt-1" id="cost-email">$3.38/mo</div>
+            </div>
+
+            <!-- Outbound Call Minutes -->
+            <div>
+              <div class="flex items-center justify-between text-sm mb-1.5">
+                <label for="num-call-out" class="font-medium text-slate-700">Outbound Call Mins <span class="text-slate-400 text-xs">($0.0166/m)</span></label>
+                <input id="num-call-out" type="number" min="0" max="50000" step="50" value="100" class="w-24 text-right border border-slate-300 rounded-lg px-2 py-1 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-teal-500" />
+              </div>
+              <input id="range-call-out" type="range" min="0" max="5000" step="50" value="100" class="w-full" />
+              <div class="text-right text-[11px] text-slate-500 mt-1" id="cost-call-out">$1.66/mo</div>
+            </div>
+
+            <!-- Inbound Call Minutes -->
+            <div>
+              <div class="flex items-center justify-between text-sm mb-1.5">
+                <label for="num-call-in" class="font-medium text-slate-700">Inbound Call Mins <span class="text-slate-400 text-xs">($0.01165/m)</span></label>
+                <input id="num-call-in" type="number" min="0" max="50000" step="50" value="100" class="w-24 text-right border border-slate-300 rounded-lg px-2 py-1 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-teal-500" />
+              </div>
+              <input id="range-call-in" type="range" min="0" max="5000" step="50" value="100" class="w-full" />
+              <div class="text-right text-[11px] text-slate-500 mt-1" id="cost-call-in">$1.17/mo</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. AI Employee & 4. A2P 10DLC Side-by-Side on Desktop -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- AI Employee Add-on -->
+          <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+            <h2 class="text-lg font-bold text-slate-900 mb-1">3. AI Employee Add-on</h2>
+            <p class="text-xs text-slate-500 mb-4">Optional Conversation AI &amp; Voice AI bundle.</p>
+            <div class="space-y-2.5" id="ai-group">
+              <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
+                <input type="radio" name="ai-addon" value="0" checked class="mt-0.5 accent-teal-600" />
+                <div class="flex-1 text-sm">
+                  <div class="flex justify-between font-semibold text-slate-900">
+                    <span>None</span><span>$0/mo</span>
+                  </div>
+                  <div class="text-xs text-slate-500">Pay-as-you-go if enabled later.</div>
+                </div>
+              </label>
+
+              <label id="ai-starter-label" class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 cursor-not-allowed opacity-60 bg-slate-50">
+                <input id="ai-starter-radio" type="radio" name="ai-addon" value="20" disabled class="mt-0.5 accent-teal-600" />
+                <div class="flex-1 text-sm">
+                  <div class="flex justify-between font-semibold text-slate-900">
+                    <span>Starter AI</span><span>$20/mo</span>
+                  </div>
+                  <div class="text-xs text-amber-700" id="ai-starter-hint">Only available on Founder ($497) plan.</div>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
+                <input type="radio" name="ai-addon" value="50" class="mt-0.5 accent-teal-600" />
+                <div class="flex-1 text-sm">
+                  <div class="flex justify-between font-semibold text-slate-900">
+                    <span>Growth AI</span><span>$50/mo</span>
+                  </div>
+                  <div class="text-xs text-slate-500">1,000 Conv. AI replies &amp; 100 Voice AI mins.</div>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
+                <input type="radio" name="ai-addon" value="97" class="mt-0.5 accent-teal-600" />
+                <div class="flex-1 text-sm">
+                  <div class="flex justify-between font-semibold text-slate-900">
+                    <span>Unlimited AI</span><span>$97/mo</span>
+                  </div>
+                  <div class="text-xs text-slate-500">Unlimited Conversation AI (fair use).</div>
+                </div>
+              </label>
+            </div>
+          </section>
+
+          <!-- A2P 10DLC Registration -->
+          <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+            <h2 class="text-lg font-bold text-slate-900 mb-1">4. A2P 10DLC (US SMS)</h2>
+            <p class="text-xs text-slate-500 mb-4">Required if sending SMS to US numbers.</p>
+            <div class="space-y-2.5" id="a2p-group">
+              <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
+                <input type="radio" name="a2p-tier" value="none" data-onetime="0" data-monthly="0" class="mt-0.5 accent-teal-600" />
+                <div class="flex-1 text-sm">
+                  <div class="flex justify-between font-semibold text-slate-900">
+                    <span>None / Non-US</span><span>$0</span>
+                  </div>
+                  <div class="text-xs text-slate-500">Email-only or non-US SMS traffic.</div>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
+                <input type="radio" name="a2p-tier" value="low" data-onetime="23.5" data-monthly="1.5" checked class="mt-0.5 accent-teal-600" />
+                <div class="flex-1 text-sm">
+                  <div class="flex justify-between font-semibold text-slate-900">
+                    <span>Low-Volume / Sole Prop</span><span>$1.50/mo</span>
+                  </div>
+                  <div class="text-xs text-slate-500">~$23.50 one-time registration + $1.50/mo campaign fee.</div>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
+                <input type="radio" name="a2p-tier" value="standard" data-onetime="64" data-monthly="10" class="mt-0.5 accent-teal-600" />
+                <div class="flex-1 text-sm">
+                  <div class="flex justify-between font-semibold text-slate-900">
+                    <span>Standard High-Volume</span><span>$10.00/mo</span>
+                  </div>
+                  <div class="text-xs text-slate-500">~$64.00 one-time registration + $10.00/mo campaign fee.</div>
+                </div>
+              </label>
+            </div>
+          </section>
+        </div>
+
+        <!-- 5. Tools You Would Actually Cancel -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">5. Tools You Would Actually Cancel</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Edit any price to match your real current subscriptions.</p>
+            </div>
+            <div class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">
+              Stack Replaced: <span id="stack-subtotal-badge">$0.00</span>/mo
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="stack-list">
+            <!-- Populated cleanly via JS -->
+          </div>
+        </section>
+
+        <!-- 6. Optional Agency Resale Margin Toggle -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+          <div class="flex items-center justify-between gap-4">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">6. Agency Resale Margin Mode</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Toggle on to model monthly profit when reselling to clients.</p>
+            </div>
+            <button type="button" id="agency-toggle" aria-pressed="false" class="relative inline-flex h-7 w-12 items-center rounded-full bg-slate-300 transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2">
+              <span id="agency-knob" class="inline-block h-5 w-5 transform rounded-full bg-white shadow transition-transform translate-x-1"></span>
+            </button>
+          </div>
+
+          <div id="agency-panel" class="hidden mt-5 pt-5 border-t border-slate-100 space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div>
+                <div class="flex items-center justify-between text-sm mb-1.5">
+                  <label for="num-clients" class="font-medium text-slate-700">Active Paying Clients</label>
+                  <input id="num-clients" type="number" min="1" max="50" value="5" class="w-20 text-right border border-slate-300 rounded-lg px-2 py-1 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                </div>
+                <input id="range-clients" type="range" min="1" max="50" value="5" class="w-full" />
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between text-sm mb-1.5">
+                  <label for="num-client-price" class="font-medium text-slate-700">Monthly Price / Client ($)</label>
+                  <input id="num-client-price" type="number" min="97" max="997" step="10" value="297" class="w-24 text-right border border-slate-300 rounded-lg px-2 py-1 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                </div>
+                <input id="range-client-price" type="range" min="97" max="997" step="10" value="297" class="w-full" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 rounded-xl p-4 border border-slate-200">
+              <div>
+                <div class="text-xs text-slate-500">Gross Monthly Revenue</div>
+                <div class="text-lg font-extrabold text-slate-900" id="agency-mrr">$0.00</div>
+              </div>
+              <div>
+                <div class="text-xs text-slate-500">Estimated Net Profit</div>
+                <div class="text-lg font-extrabold text-emerald-600" id="agency-profit">$0.00</div>
+              </div>
+              <div>
+                <div class="text-xs text-slate-500">Break-Even Clients</div>
+                <div class="text-lg font-extrabold text-teal-700" id="agency-breakeven">0 clients</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Right Column: Sticky Summary Dashboard -->
+      <aside class="lg:col-span-4 lg:sticky lg:top-6 space-y-4">
+        <div class="bg-slate-900 text-white rounded-2xl p-6 shadow-xl border border-slate-800">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-base font-bold tracking-tight">Your Real Monthly Estimate</h2>
+            <span id="summary-plan-badge" class="px-2.5 py-0.5 rounded-full bg-teal-500/20 text-teal-300 text-xs font-semibold">Unlimited</span>
+          </div>
+
+          <div class="space-y-3 text-sm border-b border-slate-800 pb-4">
+            <div class="flex justify-between text-slate-300">
+              <span>First Month Total <span class="text-[11px] text-slate-400">(incl. A2P setup)</span></span>
+              <span class="font-bold text-white" id="summary-first-month">$0.00</span>
+            </div>
+            <div class="flex justify-between text-slate-300">
+              <span>Recurring Monthly Bill</span>
+              <span class="font-extrabold text-lg text-white" id="summary-recurring">$0.00</span>
+            </div>
+            <div class="flex justify-between text-slate-300">
+              <span>Current Tool Stack Replaced</span>
+              <span class="font-semibold text-emerald-300" id="summary-stack">$0.00</span>
+            </div>
+          </div>
+
+          <!-- Net Savings / Extra Cost Banner -->
+          <div id="net-banner" class="mt-4 rounded-xl p-4 bg-emerald-500/15 border border-emerald-400/30">
+            <div class="text-xs font-semibold uppercase tracking-wide text-emerald-300" id="net-label">Net Monthly Savings</div>
+            <div class="text-2xl font-extrabold text-emerald-400 mt-0.5" id="summary-net">$0.00/mo</div>
+          </div>
+
+          <!-- Optional Agency Profit Line -->
+          <div id="summary-agency-box" class="hidden mt-3 rounded-xl p-3 bg-teal-500/15 border border-teal-400/30 flex items-center justify-between">
+            <span class="text-xs font-semibold text-teal-200">Agency Monthly Profit</span>
+            <span class="text-base font-extrabold text-teal-300" id="summary-agency-profit">$0.00</span>
+          </div>
+
+          <!-- CTAs -->
+          <div class="mt-5 space-y-2.5">
+            <a id="primary-cta" href="https://www.gohighlevel.com/kickoff-call?fp_ref=ghlba" target="_blank" rel="noopener noreferrer sponsored" class="w-full inline-flex items-center justify-center text-center gap-2 px-4 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-950/40 transition-all">
+              Claim 30-Day Trial Bootcamp + Free Launch Kit
+            </a>
+            <button type="button" id="secondary-cta" class="w-full inline-flex items-center justify-center text-center px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition-colors cursor-pointer">
+              Need Hands-On Setup? Request an In-Account Audit
+            </button>
+          </div>
+
+          <p class="mt-3 text-[11px] text-slate-400 text-center leading-relaxed">
+            No credit card charged during trial until you continue. Prices are planning estimates based on published late-2026 rates.
+          </p>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Free GHL-Free Bonus Section -->
+    <section id="bonus-kit" class="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- 30-Day Launch Readiness Checklist -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-1 rounded-full">Free Bonus #1</span>
+          <span class="text-xs font-semibold text-slate-500" id="checklist-progress-text">0 of 6 done</span>
+        </div>
+        <h2 class="text-xl font-bold text-slate-900">30-Day Launch Readiness Checklist</h2>
+        <p class="text-sm text-slate-600 mt-1 mb-4">Complete these steps during your free trial so you never waste a paid month. Progress saves automatically in your browser.</p>
+
+        <div class="space-y-2.5" id="checklist-items">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+
+      <!-- Copy-Paste Starter AI Receptionist Prompt -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">Free Bonus #2</span>
+          <button type="button" id="copy-prompt-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors cursor-pointer">
+            Copy Prompt
+          </button>
+        </div>
+        <h2 class="text-xl font-bold text-slate-900">Copy-Paste Starter AI Receptionist Prompt</h2>
+        <p class="text-sm text-slate-600 mt-1 mb-4">Paste this directly into any lead-qualification chat or SMS bot inside your account. No external imports required.</p>
+
+        <div class="relative flex-1 bg-slate-950 text-slate-200 rounded-xl p-4 text-xs leading-relaxed font-mono overflow-x-auto border border-slate-800">
+          <pre id="ai-prompt-text" class="whitespace-pre-wrap">Role: You are the friendly front-desk assistant for [BUSINESS NAME]. Your only job is to answer quick questions and book a 15-minute discovery call.
+
+Rules:
+- Keep every reply under 2 short sentences.
+- Ask only ONE question at a time.
+- Never invent pricing; if asked, share our starting range: [PRICE RANGE].
+- Goal: Collect Name, Best Email, and main problem, then offer the booking link: [BOOKING LINK].
+
+Opening message:
+Hi! Thanks for reaching out to [BUSINESS NAME]. What is the main thing we can help you with today?</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section class="mt-12 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+      <h2 class="text-2xl font-bold text-slate-900 mb-6">Frequently Asked Questions</h2>
+      <div class="divide-y divide-slate-200" id="faq-list">
+
+        <div class="faq-item py-4">
+          <button type="button" class="faq-trigger w-full flex items-center justify-between text-left gap-4 cursor-pointer">
+            <span class="font-semibold text-slate-900 text-sm sm:text-base">What are the hidden fees in GoHighLevel beyond the base subscription?</span>
+            <svg class="faq-chevron w-5 h-5 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-content">
+            <p class="pt-3 text-sm text-slate-600 leading-relaxed">
+              The main pay-as-you-go costs are LC Phone numbers ($1.15/mo), SMS segments ($0.00747 + ~$0.005 US carrier fees), voice minutes, LC Email ($0.675 per 1,000 emails), optional AI Employee bundles, and US A2P 10DLC registration. This calculator bundles all of them into one real number.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item py-4">
+          <button type="button" class="faq-trigger w-full flex items-center justify-between text-left gap-4 cursor-pointer">
+            <span class="font-semibold text-slate-900 text-sm sm:text-base">Do I really need A2P 10DLC registration?</span>
+            <svg class="faq-chevron w-5 h-5 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-content">
+            <p class="pt-3 text-sm text-slate-600 leading-relaxed">
+              If you send SMS messages to US phone numbers from a 10-digit local number, US carriers require A2P 10DLC approval. If you only use email, chat widgets, or non-US numbers, you can select None ($0) above.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item py-4">
+          <button type="button" class="faq-trigger w-full flex items-center justify-between text-left gap-4 cursor-pointer">
+            <span class="font-semibold text-slate-900 text-sm sm:text-base">What is the difference between Unlimited ($297) and Founder ($497)?</span>
+            <svg class="faq-chevron w-5 h-5 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-content">
+            <p class="pt-3 text-sm text-slate-600 leading-relaxed">
+              Founder (renamed from Agency Pro in late October 2026) adds automated SaaS Mode, automatic sub-account creation via Stripe, and usage rebilling with markup. It also unlocks the $20/mo Starter AI tier. If you manage clients manually without automated SaaS billing, Unlimited ($297) is usually enough.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item py-4">
+          <button type="button" class="faq-trigger w-full flex items-center justify-between text-left gap-4 cursor-pointer">
+            <span class="font-semibold text-slate-900 text-sm sm:text-base">Can I cancel anytime if it is not a fit during the trial?</span>
+            <svg class="faq-chevron w-5 h-5 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-content">
+            <p class="pt-3 text-sm text-slate-600 leading-relaxed">
+              Yes. You can cancel directly inside your billing settings before the trial ends. We even included a calendar reminder step inside the free 30-Day Launch Readiness Checklist above so you stay in full control.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-slate-400 border-t border-slate-800 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-xs leading-relaxed space-y-3">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-slate-200 font-semibold">
+        <span>ghlba.com — Independent Business Automation Resource by Boush Adel (GHLBA)</span>
+        <span>Updated December 2026</span>
+      </div>
+      <p>
+        <strong class="text-slate-300">Trademark &amp; Affiliate Disclosure:</strong>
+        ghlba.com is an independent educational and calculator resource operated by Boush Adel (GHLBA). It is not affiliated with, sponsored by, or endorsed by HighLevel Inc. or GoHighLevel. All product names, logos, and brands are property of their respective owners. Some links on this page are affiliate links, meaning we may earn a referral commission at no additional cost to you if you choose to subscribe.
+      </p>
+      <p class="text-slate-500">
+        Pricing figures are estimates compiled for planning purposes based on publicly available late-2026 published rates and may vary by carrier, region, or plan changes.
+      </p>
+    </div>
+  </footer>
+
+
+  <!-- Audit Request Modal -->
+  <div id="audit-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden">
+      <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold">Request an In-Account Audit</h3>
+          <p class="text-xs text-slate-400">Fixed-scope setup or troubleshooting inside your GHL account.</p>
+        </div>
+        <button type="button" id="close-audit-modal" class="text-slate-400 hover:text-white text-xl leading-none cursor-pointer">&times;</button>
+      </div>
+      <form id="audit-form" class="p-6 space-y-4">
+        <div>
+          <label for="audit-name" class="block text-xs font-semibold text-slate-700 mb-1">Your Name</label>
+          <input id="audit-name" name="name" type="text" required placeholder="Alex Morgan" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        </div>
+        <div>
+          <label for="audit-email" class="block text-xs font-semibold text-slate-700 mb-1">Work Email</label>
+          <input id="audit-email" name="email" type="email" required placeholder="alex@agency.com" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        </div>
+        <div>
+          <label for="audit-plan" class="block text-xs font-semibold text-slate-700 mb-1">Current Plan / Stage</label>
+          <select id="audit-plan" name="plan" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 bg-white">
+            <option value="Pre-signup / Trial">Pre-signup / Free Trial</option>
+            <option value="Starter ($97)">Starter ($97/mo)</option>
+            <option value="Unlimited ($297)">Unlimited ($297/mo)</option>
+            <option value="Founder ($497)">Founder ($497/mo)</option>
+          </select>
+        </div>
+        <div>
+          <label for="audit-message" class="block text-xs font-semibold text-slate-700 mb-1">What do you need help with?</label>
+          <textarea id="audit-message" name="message" rows="3" required placeholder="e.g., A2P 10DLC setup, DNS email deliverability, AI receptionist prompt..." class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
+        </div>
+        <div id="audit-status" class="hidden text-xs font-medium rounded-lg px-3 py-2"></div>
+        <button type="submit" id="audit-submit-btn" class="w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-sm transition-colors cursor-pointer">
+          Send Audit Request
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIG — Official HighLevel Referral Links Registry (D-010)
+    // =========================================================================
+    // FIX RATIONALE: Aligned CTA links with exact official HighLevel offers.
+    // FIX RATIONALE: Added free Formspree endpoint for zero-backend Audit Request form.
+    // Replace YOUR_FORM_ID after creating a free form at https://formspree.io
+    const AUDIT_FORM_ENDPOINT = '/api/audit';
+
+    const AFFILIATE_LINKS = {
+      trial30: 'https://www.gohighlevel.com/kickoff-call?fp_ref=ghlba',
+      founder: 'https://founder.gohighlevel.com/?fp_ref=ghlba',
+      default: 'https://www.gohighlevel.com/?fp_ref=ghlba',
+      holidayNew: 'https://gohighlevel.com/holiday-promo-2026?fp_ref=ghlba',
+      hello2027: 'https://gohighlevel.com/hello-2027?fp_ref=ghlba'
+    };
+
+    // FIX RATIONALE: Added reusable date-aware promo banner so it auto-switches
+    // from Holiday Promo 2026 -> Hello 2027 Promo (Dec 28+) -> Evergreen 30-Day Trial.
+    function initPromoBanner() {
+      const badgeEl = document.getElementById('promo-badge');
+      const textEl = document.getElementById('promo-text');
+      const ctaEl = document.getElementById('promo-cta');
+      if (!badgeEl || !textEl || !ctaEl) return;
+
+      const today = new Date();
+      const dec28 = new Date('2026-12-28T00:00:00Z');
+      const jan05 = new Date('2027-01-05T00:00:00Z');
+
+      if (today >= dec28 && today < jan05) {
+        badgeEl.textContent = 'End of Year';
+        textEl.textContent = 'Hello 2027 Promo is LIVE — start GoHighLevel now + grab our free Launch Kit.';
+        ctaEl.href = AFFILIATE_LINKS.hello2027;
+        ctaEl.textContent = 'View 2027 Offer →';
+      } else if (today < dec28) {
+        badgeEl.textContent = 'Holiday Promo';
+        textEl.textContent = 'Holiday Promo 2026 is LIVE for new GoHighLevel accounts — plus our free Launch Kit.';
+        ctaEl.href = AFFILIATE_LINKS.holidayNew;
+        ctaEl.textContent = 'Claim Offer →';
+      } else {
+        badgeEl.textContent = 'Free Bonus';
+        textEl.textContent = 'Get the 30-Day Trial Bootcamp + our copy-paste AI Prompt & Launch Checklist.';
+        ctaEl.href = AFFILIATE_LINKS.trial30;
+        ctaEl.textContent = 'Start 30-Day Trial →';
+      }
+
+      ctaEl.addEventListener('click', function() {
+        trackEvent('promo_banner');
+      });
+    }
+
+    // Verified Late-2026 Rate Constants
+    const RATES = {
+      phoneMonthly: 1.15,
+      smsOutSegment: 0.00747 + 0.005, // $0.01247 planning default incl. US carrier fee
+      smsInSegment: 0.00747 + 0.005,
+      emailPer1k: 0.675,
+      callOutMin: 0.0166,
+      callInMin: 0.01165
+    };
+
+    // Default Tool Stack Comparison
+    const STACK_TOOLS = [
+      { id: 'crm', name: 'CRM & Pipeline', examples: 'HubSpot / Pipedrive', price: 50, checked: true },
+      { id: 'email', name: 'Email Marketing', examples: 'ActiveCampaign / Mailchimp', price: 49, checked: true },
+      { id: 'funnel', name: 'Funnel & Landing Pages', examples: 'ClickFunnels / Leadpages', price: 97, checked: true },
+      { id: 'booking', name: 'Booking & Calendar', examples: 'Calendly / Acuity', price: 16, checked: true },
+      { id: 'sms', name: 'SMS Marketing', examples: 'SimpleTexting / Twilio', price: 39, checked: false },
+      { id: 'calls', name: 'Call Tracking', examples: 'CallRail', price: 45, checked: false },
+      { id: 'courses', name: 'Courses / Memberships', examples: 'Kajabi / Teachable', price: 59, checked: false },
+      { id: 'social', name: 'Social Media Scheduler', examples: 'Buffer / Later', price: 25, checked: false }
+    ];
+
+    // 30-Day Launch Readiness Checklist (GHL-Free Bonus)
+    const CHECKLIST_ITEMS = [
+      { id: 'dns', label: 'Configure sending domain DNS (SPF, DKIM, DMARC) before sending bulk emails' },
+      { id: 'a2p', label: 'Prepare business legal name, EIN/address & privacy policy for US A2P 10DLC' },
+      { id: 'map', label: 'Map your 1 core calendar & 5-stage pipeline on paper before building workflows' },
+      { id: 'warmup', label: 'Warm up LC Email gradually over 7-14 days starting with engaged contacts' },
+      { id: 'prompt', label: 'Customize the Starter AI Receptionist prompt in this guide with your price range & link' },
+      { id: 'reminder', label: 'Set a Day-27 calendar reminder to review ROI or cancel before trial billing' }
+    ];
+
+    // Application State
+    let state = {
+      plan: 'unlimited',
+      planPrice: 297,
+      agencyEnabled: false
+    };
+
+    // Currency Formatter
+    function fmt(num) {
+      return '$' + Number(num || 0).toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    // Lightweight Click & Event Tracker
+    function getStats() {
+      try {
+        return JSON.parse(localStorage.getItem('ghlba_stats') || '{"primary":0,"secondary":0,"copy":0}');
+      } catch (e) {
+        return { primary: 0, secondary: 0, copy: 0 };
+      }
+    }
+
+    function trackEvent(key) {
+      const stats = getStats();
+      stats[key] = (stats[key] || 0) + 1;
+      try {
+        localStorage.setItem('ghlba_stats', JSON.stringify(stats));
+      } catch (e) {}
+      if (window.dataLayer && Array.isArray(window.dataLayer)) {
+        window.dataLayer.push({ event: 'ghlba_' + key, timestamp: Date.now() });
+      }
+      renderStats();
+    }
+
+    function getChecklistState() {
+      try {
+        return JSON.parse(localStorage.getItem('ghlba_checklist') || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+
+    // FIX RATIONALE: Removed references to deleted stats drawer DOM elements so checklist updates cleanly without throwing TypeErrors.
+    function renderStats() {
+      const checkedMap = getChecklistState();
+      const doneCount = CHECKLIST_ITEMS.filter(function(item) { return !!checkedMap[item.id]; }).length;
+      const progressEl = document.getElementById('checklist-progress-text');
+      if (progressEl) {
+        progressEl.textContent = doneCount + ' of ' + CHECKLIST_ITEMS.length + ' done';
+      }
+    }
+
+    // Render Tool Stack Checkboxes
+    function renderStackTools() {
+      const container = document.getElementById('stack-list');
+      container.innerHTML = '';
+      STACK_TOOLS.forEach(function(tool) {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 transition-colors';
+
+        const left = document.createElement('label');
+        left.className = 'flex items-start gap-2.5 cursor-pointer flex-1';
+
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = tool.checked;
+        cb.className = 'mt-0.5 accent-emerald-600 cursor-pointer';
+        cb.addEventListener('change', function() {
+          tool.checked = cb.checked;
+          recalculate();
+        });
+
+        const textWrap = document.createElement('div');
+        textWrap.className = 'text-sm leading-tight';
+        textWrap.innerHTML = '<div class="font-semibold text-slate-900">' + tool.name + '</div><div class="text-[11px] text-slate-500 mt-0.5">' + tool.examples + '</div>';
+
+        left.appendChild(cb);
+        left.appendChild(textWrap);
+
+        const priceWrap = document.createElement('div');
+        priceWrap.className = 'flex items-center gap-1';
+        const dollar = document.createElement('span');
+        dollar.className = 'text-xs text-slate-400';
+        dollar.textContent = '$';
+        const priceInput = document.createElement('input');
+        priceInput.type = 'number';
+        priceInput.min = '0';
+        priceInput.max = '2000';
+        priceInput.value = tool.price;
+        priceInput.className = 'w-16 text-right border border-slate-300 rounded-lg px-2 py-1 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500';
+        priceInput.addEventListener('input', function() {
+          tool.price = parseFloat(priceInput.value) || 0;
+          recalculate();
+        });
+
+        priceWrap.appendChild(dollar);
+        priceWrap.appendChild(priceInput);
+        row.appendChild(left);
+        row.appendChild(priceWrap);
+        container.appendChild(row);
+      });
+    }
+
+    // Render 30-Day Checklist
+    function renderChecklist() {
+      const container = document.getElementById('checklist-items');
+      const saved = getChecklistState();
+      container.innerHTML = '';
+
+      CHECKLIST_ITEMS.forEach(function(item) {
+        const label = document.createElement('label');
+        label.className = 'flex items-start gap-3 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50 transition-colors';
+
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = !!saved[item.id];
+        cb.className = 'mt-0.5 accent-teal-600 cursor-pointer';
+
+        const span = document.createElement('span');
+        span.className = 'text-sm ' + (cb.checked ? 'line-through text-slate-400' : 'text-slate-700');
+        span.textContent = item.label;
+
+        cb.addEventListener('change', function() {
+          const current = getChecklistState();
+          current[item.id] = cb.checked;
+          try {
+            localStorage.setItem('ghlba_checklist', JSON.stringify(current));
+          } catch (e) {}
+          span.className = 'text-sm ' + (cb.checked ? 'line-through text-slate-400' : 'text-slate-700');
+          renderStats();
+        });
+
+        label.appendChild(cb);
+        label.appendChild(span);
+        container.appendChild(label);
+      });
+    }
+
+    // Sync Number + Range Input Pairs
+    function syncPair(numId, rangeId) {
+      const numEl = document.getElementById(numId);
+      const rangeEl = document.getElementById(rangeId);
+      numEl.addEventListener('input', function() {
+        rangeEl.value = numEl.value;
+        recalculate();
+      });
+      rangeEl.addEventListener('input', function() {
+        numEl.value = rangeEl.value;
+        recalculate();
+      });
+    }
+
+    // Update Starter AI Availability Based on Plan
+    function updateStarterAIState() {
+      const label = document.getElementById('ai-starter-label');
+      const radio = document.getElementById('ai-starter-radio');
+      const hint = document.getElementById('ai-starter-hint');
+      if (state.plan === 'founder') {
+        radio.disabled = false;
+        label.classList.remove('cursor-not-allowed', 'opacity-60', 'bg-slate-50');
+        label.classList.add('cursor-pointer', 'hover:bg-slate-50');
+        hint.textContent = 'Unlocked on Founder ($497) plan.';
+        hint.className = 'text-xs text-emerald-700';
+      } else {
+        if (radio.checked) {
+          document.querySelector('input[name="ai-addon"][value="0"]').checked = true;
+        }
+        radio.disabled = true;
+        label.classList.add('cursor-not-allowed', 'opacity-60', 'bg-slate-50');
+        label.classList.remove('cursor-pointer', 'hover:bg-slate-50');
+        hint.textContent = 'Only available on Founder ($497) plan.';
+        hint.className = 'text-xs text-amber-700';
+      }
+    }
+
+    // Main Instant Recalculation Engine
+    function recalculate() {
+      const phones = parseFloat(document.getElementById('num-phones').value) || 0;
+      const smsOut = parseFloat(document.getElementById('num-sms-out').value) || 0;
+      const smsIn = parseFloat(document.getElementById('num-sms-in').value) || 0;
+      const emails = parseFloat(document.getElementById('num-email').value) || 0;
+      const callOut = parseFloat(document.getElementById('num-call-out').value) || 0;
+      const callIn = parseFloat(document.getElementById('num-call-in').value) || 0;
+
+      const cPhones = phones * RATES.phoneMonthly;
+      const cSmsOut = smsOut * RATES.smsOutSegment;
+      const cSmsIn = smsIn * RATES.smsInSegment;
+      const cEmail = (emails / 1000) * RATES.emailPer1k;
+      const cCallOut = callOut * RATES.callOutMin;
+      const cCallIn = callIn * RATES.callInMin;
+      const usageTotal = cPhones + cSmsOut + cSmsIn + cEmail + cCallOut + cCallIn;
+
+      document.getElementById('cost-phones').textContent = fmt(cPhones) + '/mo';
+      document.getElementById('cost-sms-out').textContent = fmt(cSmsOut) + '/mo';
+      document.getElementById('cost-sms-in').textContent = fmt(cSmsIn) + '/mo';
+      document.getElementById('cost-email').textContent = fmt(cEmail) + '/mo';
+      document.getElementById('cost-call-out').textContent = fmt(cCallOut) + '/mo';
+      document.getElementById('cost-call-in').textContent = fmt(cCallIn) + '/mo';
+      document.getElementById('usage-subtotal-badge').textContent = fmt(usageTotal);
+
+      const aiEl = document.querySelector('input[name="ai-addon"]:checked');
+      const aiCost = aiEl ? parseFloat(aiEl.value) : 0;
+
+      const a2pEl = document.querySelector('input[name="a2p-tier"]:checked');
+      const a2pOneTime = a2pEl ? parseFloat(a2pEl.getAttribute('data-onetime')) : 0;
+      const a2pMonthly = a2pEl ? parseFloat(a2pEl.getAttribute('data-monthly')) : 0;
+
+      const recurringTotal = state.planPrice + usageTotal + aiCost + a2pMonthly;
+      const firstMonthTotal = recurringTotal + a2pOneTime;
+
+      // FIX RATIONALE: Moved primaryCta update outside STACK_TOOLS.reduce callback to fix SyntaxError.
+      const stackTotal = STACK_TOOLS.reduce(function(sum, tool) {
+        return tool.checked ? sum + (parseFloat(tool.price) || 0) : sum;
+      }, 0);
+
+      document.getElementById('stack-subtotal-badge').textContent = fmt(stackTotal);
+
+      const netDiff = stackTotal - recurringTotal;
+
+      // Dynamic Affiliate CTA based on selected plan (D-010)
+      const primaryCta = document.getElementById('primary-cta');
+      if (state.plan === 'founder') {
+        primaryCta.href = AFFILIATE_LINKS.founder;
+        primaryCta.textContent = 'View Official Founder Plan ($497) + Free Launch Kit';
+      } else {
+        primaryCta.href = AFFILIATE_LINKS.trial30;
+        primaryCta.textContent = 'Claim 30-Day Trial Bootcamp + Free Launch Kit';
+      }
+
+      // Update Summary Card
+      const planNames = { starter: 'Starter', unlimited: 'Unlimited', founder: 'Founder' };
+      document.getElementById('summary-plan-badge').textContent = planNames[state.plan];
+      document.getElementById('summary-first-month').textContent = fmt(firstMonthTotal);
+      document.getElementById('summary-recurring').textContent = fmt(recurringTotal);
+      document.getElementById('summary-stack').textContent = fmt(stackTotal);
+
+      const netBanner = document.getElementById('net-banner');
+      const netLabel = document.getElementById('net-label');
+      const netVal = document.getElementById('summary-net');
+
+      if (netDiff >= 0) {
+        netBanner.className = 'mt-4 rounded-xl p-4 bg-emerald-500/15 border border-emerald-400/30';
+        netLabel.className = 'text-xs font-semibold uppercase tracking-wide text-emerald-300';
+        netLabel.textContent = 'Net Monthly Savings';
+        netVal.className = 'text-2xl font-extrabold text-emerald-400 mt-0.5';
+        netVal.textContent = fmt(netDiff) + '/mo';
+      } else {
+        netBanner.className = 'mt-4 rounded-xl p-4 bg-amber-500/15 border border-amber-400/30';
+        netLabel.className = 'text-xs font-semibold uppercase tracking-wide text-amber-300';
+        netLabel.textContent = 'Net Extra Monthly Cost';
+        netVal.className = 'text-2xl font-extrabold text-amber-300 mt-0.5';
+        netVal.textContent = fmt(Math.abs(netDiff)) + '/mo';
+      }
+
+      // Agency Margin Calculation
+      const agencyBox = document.getElementById('summary-agency-box');
+      if (state.agencyEnabled) {
+        const clients = parseInt(document.getElementById('num-clients').value, 10) || 1;
+        const pricePerClient = parseFloat(document.getElementById('num-client-price').value) || 0;
+        const mrr = clients * pricePerClient;
+        const profit = mrr - recurringTotal;
+        const breakeven = pricePerClient > 0 ? Math.ceil(recurringTotal / pricePerClient) : 0;
+
+        document.getElementById('agency-mrr').textContent = fmt(mrr);
+        const profitEl = document.getElementById('agency-profit');
+        profitEl.textContent = fmt(profit);
+        profitEl.className = 'text-lg font-extrabold ' + (profit >= 0 ? 'text-emerald-600' : 'text-amber-600');
+        document.getElementById('agency-breakeven').textContent = breakeven + (breakeven === 1 ? ' client' : ' clients');
+
+        agencyBox.classList.remove('hidden');
+        document.getElementById('summary-agency-profit').textContent = fmt(profit) + '/mo';
+      } else {
+        agencyBox.classList.add('hidden');
+      }
+    }
+
+    // Initialize Page
+    document.addEventListener('DOMContentLoaded', function() {
+      // FIX RATIONALE: Replaced undefined AFFILIATE_URL with AFFILIATE_LINKS.trial30.
+      document.getElementById('primary-cta').href = AFFILIATE_LINKS.trial30;
+
+      // Plan Card Selection
+      const planCards = document.querySelectorAll('#plan-grid .plan-card');
+      planCards.forEach(function(card) {
+        card.addEventListener('click', function() {
+          planCards.forEach(function(c) {
+            c.classList.remove('active');
+            const dot = c.querySelector('.plan-dot');
+            dot.classList.remove('border-teal-600');
+            dot.classList.add('border-slate-300');
+            dot.innerHTML = '';
+          });
+          card.classList.add('active');
+          const activeDot = card.querySelector('.plan-dot');
+          activeDot.classList.remove('border-slate-300');
+          activeDot.classList.add('border-teal-600');
+          activeDot.innerHTML = '<span class="w-2 h-2 rounded-full bg-teal-600"></span>';
+
+          state.plan = card.getAttribute('data-plan');
+          state.planPrice = parseFloat(card.getAttribute('data-price'));
+          updateStarterAIState();
+          recalculate();
+        });
+      });
+
+      // Bind Sliders + Numbers
+      syncPair('num-phones', 'range-phones');
+      syncPair('num-sms-out', 'range-sms-out');
+      syncPair('num-sms-in', 'range-sms-in');
+      syncPair('num-email', 'range-email');
+      syncPair('num-call-out', 'range-call-out');
+      syncPair('num-call-in', 'range-call-in');
+      syncPair('num-clients', 'range-clients');
+      syncPair('num-client-price', 'range-client-price');
+
+      // AI & A2P radio listeners
+      document.querySelectorAll('input[name="ai-addon"], input[name="a2p-tier"]').forEach(function(el) {
+        el.addEventListener('change', recalculate);
+      });
+
+      // Agency Mode Toggle
+      const agencyToggle = document.getElementById('agency-toggle');
+      const agencyKnob = document.getElementById('agency-knob');
+      const agencyPanel = document.getElementById('agency-panel');
+      agencyToggle.addEventListener('click', function() {
+        state.agencyEnabled = !state.agencyEnabled;
+        agencyToggle.setAttribute('aria-pressed', state.agencyEnabled ? 'true' : 'false');
+        if (state.agencyEnabled) {
+          agencyToggle.classList.remove('bg-slate-300');
+          agencyToggle.classList.add('bg-teal-600');
+          agencyKnob.classList.remove('translate-x-1');
+          agencyKnob.classList.add('translate-x-6');
+          agencyPanel.classList.remove('hidden');
+        } else {
+          agencyToggle.classList.add('bg-slate-300');
+          agencyToggle.classList.remove('bg-teal-600');
+          agencyKnob.classList.add('translate-x-1');
+          agencyKnob.classList.remove('translate-x-6');
+          agencyPanel.classList.add('hidden');
+        }
+        recalculate();
+      });
+
+      // CTA Click Tracking
+      document.getElementById('primary-cta').addEventListener('click', function() {
+        trackEvent('primary');
+      });
+      const auditModal = document.getElementById('audit-modal');
+      const closeAuditBtn = document.getElementById('close-audit-modal');
+      const auditForm = document.getElementById('audit-form');
+      const auditStatus = document.getElementById('audit-status');
+      const auditSubmitBtn = document.getElementById('audit-submit-btn');
+
+      document.getElementById('secondary-cta').addEventListener('click', function() {
+        trackEvent('secondary');
+        auditStatus.classList.add('hidden');
+        auditModal.classList.remove('hidden');
+      });
+
+      closeAuditBtn.addEventListener('click', function() {
+        auditModal.classList.add('hidden');
+      });
+
+      auditModal.addEventListener('click', function(e) {
+        if (e.target === auditModal) {
+          auditModal.classList.add('hidden');
+        }
+      });
+
+      auditForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        auditSubmitBtn.disabled = true;
+        auditSubmitBtn.textContent = 'Sending...';
+        auditStatus.classList.add('hidden');
+
+        try {
+          const res = await fetch(AUDIT_FORM_ENDPOINT, {
+            method: 'POST',
+            body: new FormData(auditForm),
+            headers: { 'Accept': 'application/json' }
+          });
+
+          if (res.ok) {
+            auditStatus.className = 'text-xs font-medium rounded-lg px-3 py-2 bg-emerald-50 text-emerald-700 border border-emerald-200';
+            auditStatus.textContent = 'Request sent! Boush will reply to your email shortly.';
+            auditStatus.classList.remove('hidden');
+            auditForm.reset();
+            setTimeout(function() {
+              auditModal.classList.add('hidden');
+            }, 2200);
+          } else {
+            throw new Error('Submission failed');
+          }
+        } catch (err) {
+          auditStatus.className = 'text-xs font-medium rounded-lg px-3 py-2 bg-amber-50 text-amber-800 border border-amber-200';
+          auditStatus.textContent = 'Could not send right now. Please try again in a moment.';
+          auditStatus.classList.remove('hidden');
+        } finally {
+          auditSubmitBtn.disabled = false;
+          auditSubmitBtn.textContent = 'Send Audit Request';
+        }
+      });
+
+      // FIX RATIONALE: Removed deleted toggle-stats-btn event listener to prevent null TypeError.
+
+      // Copy Prompt Button (with fallback for iframe restrictions)
+      const copyBtn = document.getElementById('copy-prompt-btn');
+      copyBtn.addEventListener('click', function() {
+        const text = document.getElementById('ai-prompt-text').innerText;
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+        } catch (e) {}
+        document.body.removeChild(ta);
+
+        trackEvent('copy');
+        copyBtn.textContent = 'Copied!';
+        copyBtn.classList.remove('bg-slate-900', 'hover:bg-slate-800');
+        copyBtn.classList.add('bg-emerald-600');
+        setTimeout(function() {
+          copyBtn.textContent = 'Copy Prompt';
+          copyBtn.classList.add('bg-slate-900', 'hover:bg-slate-800');
+          copyBtn.classList.remove('bg-emerald-600');
+        }, 1800);
+      });
+
+      // FAQ Accordion
+      document.querySelectorAll('.faq-trigger').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          const item = btn.closest('.faq-item');
+          item.classList.toggle('open');
+        });
+      });
+
+      // Initial Renders
+      initPromoBanner();
+      renderStackTools();
+      renderChecklist();
+      updateStarterAIState();
+      recalculate();
+      renderStats();
+    });
+  </script>
+</body>
+</html>
