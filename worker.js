@@ -1,12 +1,26 @@
+// FIX RATIONALE: Added zero-cost 3-layer spam protection (honeypot, 3s time-trap, origin check, validation, and per-IP cooldown) to /api/audit before Phase 2 public distribution.
+const ALLOWED_ORIGINS = [
+  "https://ghlba.com",
+  "https://www.ghlba.com",
+  "https://ghlba.boush.workers.dev",
+];
+
+// Lightweight per-isolate IP cooldown map (60s window)
+const ipCooldown = new Map();
+const COOLDOWN_MS = 60_000;
+const MIN_SUBMIT_MS = 3_000;
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    // Handle the Audit Form API
     if (url.pathname === "/api/audit") {
+      const origin = request.headers.get("Origin") || "";
+      const allowedOrigin = ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0];
+
       const headers = {
         "Content-Type": "application/json",
-        "Access-Control-Allow-Origin": "https://ghlba.com",
+        "Access-Control-Allow-Origin": allowedOrigin,
         "Access-Control-Allow-Methods": "POST, OPTIONS",
         "Access-Control-Allow-Headers": "Content-Type, Accept",
       };
@@ -22,31 +36,91 @@ export default {
         );
       }
 
+      // 1. Origin check (block direct cross-site POST spam)
+      if (origin && !ALLOWED_ORIGINS.includes(origin)) {
+        return new Response(
+          JSON.stringify({ ok: false, error: "Forbidden origin" }),
+          { status: 403, headers }
+        );
+      }
+
+      // 2. Per-IP cooldown check
+      const clientIp = request.headers.get("CF-Connecting-IP") || "unknown";
+      const now = Date.now();
+      const lastHit = ipCooldown.get(clientIp) || 0;
+      if (now - lastHit < COOLDOWN_MS) {
+        return new Response(
+          JSON.stringify({ ok: false, error: "Please wait a minute before sending another request." }),
+          { status: 429, headers }
+        );
+      }
+
       try {
         const formData = await request.formData();
-        const name = (formData.get("name") || "No name").toString().trim();
-        const email = (formData.get("email") || "No email").toString().trim();
-        const plan = (formData.get("plan") || "Not specified").toString().trim();
+
+        // 3. Honeypot check: silently succeed if bot filled hidden field
+        const honeypot = (formData.get("website") || "").toString().trim();
+        if (honeypot.length > 0) {
+          return new Response(JSON.stringify({ ok: true }), { status: 200, headers });
+        }
+
+        // 4. Time-trap check: silently succeed if submitted faster than 3 seconds
+        const formTs = parseInt((formData.get("form_ts") || "0").toString(), 10);
+        if (!formTs || now - formTs < MIN_SUBMIT_MS) {
+          return new Response(JSON.stringify({ ok: true }), { status: 200, headers });
+        }
+
+        const name = (formData.get("name") || "").toString().trim();
+        const email = (formData.get("email") || "").toString().trim();
+        const plan = (formData.get("plan") || "Not specified").toString().trim().slice(0, 60);
         const message = (formData.get("message") || "").toString().trim();
+
+        // 5. Strict input validation & length caps
+        const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        if (!name || name.length > 100 || !emailOk || email.length > 150) {
+          return new Response(
+            JSON.stringify({ ok: false, error: "Please provide a valid name and email." }),
+            { status: 400, headers }
+          );
+        }
+        if (message.length < 10 || message.length > 2000) {
+          return new Response(
+            JSON.stringify({ ok: false, error: "Message must be between 10 and 2000 characters." }),
+            { status: 400, headers }
+          );
+        }
+
+        ipCooldown.set(clientIp, now);
+
+        // Periodic cleanup to keep memory tidy
+        if (ipCooldown.size > 500) {
+          for (const [ip, ts] of ipCooldown.entries()) {
+            if (now - ts > COOLDOWN_MS) ipCooldown.delete(ip);
+          }
+        }
 
         await env.EMAIL.send({
           to: "boushadel@gmail.com",
           from: "audit@ghlba.com",
           replyTo: email,
-          subject: `New GHLBA Audit Request: ${name} (${plan})`,
-          text: `Name: ${name}\nEmail: ${email}\nPlan: ${plan}\n\nMessage:\n${message}`,
+          subject: "New GHLBA Audit Request: " + name + " (" + plan + ")",
+          text:
+            "Name: " + name + "\n" +
+            "Email: " + email + "\n" +
+            "Plan: " + plan + "\n" +
+            "IP: " + clientIp + "\n\n" +
+            "Message:\n" + message,
         });
 
         return new Response(JSON.stringify({ ok: true }), { status: 200, headers });
       } catch (err) {
         return new Response(
-          JSON.stringify({ ok: false, error: err?.message || "Send failed" }),
+          JSON.stringify({ ok: false, error: "Send failed" }),
           { status: 500, headers }
         );
       }
     }
 
-    // Serve index.html and static files for all other routes
     return env.ASSETS.fetch(request);
   },
 };
