@@ -1,19 +1,18 @@
-// FIX RATIONALE: Added zero-cost 3-layer spam protection (honeypot, 3s time-trap, origin check, validation, and per-IP cooldown) to /api/audit before Phase 2 public distribution.
+// FIX RATIONALE: Removed client-clock time-trap (risked dropping real leads with skewed clocks) and replaced with Cloudflare Turnstile verification alongside honeypot, origin check, validation, and per-IP cooldown.
 const ALLOWED_ORIGINS = [
   "https://ghlba.com",
   "https://www.ghlba.com",
   "https://ghlba.boush.workers.dev",
 ];
 
-// Lightweight per-isolate IP cooldown map (60s window)
 const ipCooldown = new Map();
 const COOLDOWN_MS = 60_000;
-const MIN_SUBMIT_MS = 3_000;
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
+    // 1. Audit Request Form API
     if (url.pathname === "/api/audit") {
       const origin = request.headers.get("Origin") || "";
       const allowedOrigin = ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0];
@@ -36,7 +35,6 @@ export default {
         );
       }
 
-      // 1. Origin check (block direct cross-site POST spam)
       if (origin && !ALLOWED_ORIGINS.includes(origin)) {
         return new Response(
           JSON.stringify({ ok: false, error: "Forbidden origin" }),
@@ -44,7 +42,6 @@ export default {
         );
       }
 
-      // 2. Per-IP cooldown check
       const clientIp = request.headers.get("CF-Connecting-IP") || "unknown";
       const now = Date.now();
       const lastHit = ipCooldown.get(clientIp) || 0;
@@ -58,16 +55,38 @@ export default {
       try {
         const formData = await request.formData();
 
-        // 3. Honeypot check: silently succeed if bot filled hidden field
+        // Honeypot: silently succeed if bot filled hidden field
         const honeypot = (formData.get("website") || "").toString().trim();
         if (honeypot.length > 0) {
           return new Response(JSON.stringify({ ok: true }), { status: 200, headers });
         }
 
-        // 4. Time-trap check: silently succeed if submitted faster than 3 seconds
-        const formTs = parseInt((formData.get("form_ts") || "0").toString(), 10);
-        if (!formTs || now - formTs < MIN_SUBMIT_MS) {
-          return new Response(JSON.stringify({ ok: true }), { status: 200, headers });
+        // Cloudflare Turnstile verification (active once TURNSTILE_SECRET_KEY is configured in Worker Secrets)
+        if (env.TURNSTILE_SECRET_KEY) {
+          const token = (formData.get("cf-turnstile-response") || "").toString().trim();
+          if (!token) {
+            return new Response(
+              JSON.stringify({ ok: false, error: "Please complete the human verification check." }),
+              { status: 400, headers }
+            );
+          }
+
+          const verifyBody = new FormData();
+          verifyBody.append("secret", env.TURNSTILE_SECRET_KEY);
+          verifyBody.append("response", token);
+          verifyBody.append("remoteip", clientIp);
+
+          const verifyRes = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+            method: "POST",
+            body: verifyBody,
+          });
+          const verifyJson = await verifyRes.json();
+          if (!verifyJson.success) {
+            return new Response(
+              JSON.stringify({ ok: false, error: "Verification failed. Please refresh and try again." }),
+              { status: 403, headers }
+            );
+          }
         }
 
         const name = (formData.get("name") || "").toString().trim();
@@ -75,7 +94,6 @@ export default {
         const plan = (formData.get("plan") || "Not specified").toString().trim().slice(0, 60);
         const message = (formData.get("message") || "").toString().trim();
 
-        // 5. Strict input validation & length caps
         const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
         if (!name || name.length > 100 || !emailOk || email.length > 150) {
           return new Response(
@@ -91,8 +109,6 @@ export default {
         }
 
         ipCooldown.set(clientIp, now);
-
-        // Periodic cleanup to keep memory tidy
         if (ipCooldown.size > 500) {
           for (const [ip, ts] of ipCooldown.entries()) {
             if (now - ts > COOLDOWN_MS) ipCooldown.delete(ip);
@@ -121,7 +137,7 @@ export default {
       }
     }
 
-    // FIX RATIONALE: Added zero-cost server-side event tracking endpoint (/api/event) so Phase 2 distribution experiments (UTM source + CTA clicks) are measurable in Cloudflare Worker Logs without exposing a client-side debug drawer or adding third-party trackers.
+    // 2. Event Tracking API (/api/event)
     if (url.pathname === "/api/event" && request.method === "POST") {
       const origin = request.headers.get("Origin") || "";
       if (origin && !ALLOWED_ORIGINS.includes(origin)) {
@@ -141,9 +157,7 @@ export default {
             ts: new Date().toISOString(),
           })
         );
-      } catch (e) {
-        console.warn("Invalid /api/event payload");
-      }
+      } catch (e) {}
       return new Response(null, { status: 204 });
     }
 
